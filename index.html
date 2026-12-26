@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1117" />
+  <title>ทายเพลง Tattoo Colour</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181c26;
+      --surface-2: #222736;
+      --surface-3: #2a3144;
+      --border: #2e3548;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #ff6b35;
+      --accent-hover: #ff8254;
+      --accent-soft: rgba(255, 107, 53, 0.16);
+      --gold: #fbbf24;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.18);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.18);
+      --apple: #fa2d48;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, #1b2030 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Thonburi", "Leelawadee UI", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: calc(16px + env(safe-area-inset-top));
+      padding-right: calc(16px + env(safe-area-inset-right));
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+      padding-left: calc(16px + env(safe-area-inset-left));
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card + .card {
+      margin-top: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #111318;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-title p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      border-color: rgba(255, 107, 53, 0.4);
+      color: #ffb296;
+    }
+
+    .pill-green {
+      background: var(--green-soft);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .pill-red {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), #f97316);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(255, 107, 53, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--accent-hover), #fb923c);
+    }
+
+    .btn-secondary {
+      min-height: 48px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-3);
+    }
+
+    /* Loading & Error */
+    .center-box {
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 4px solid var(--surface-3);
+      border-top-color: var(--accent);
+      margin: 0 auto 16px;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status-text {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .status-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .error-box {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin: 16px 0 20px;
+      text-align: left;
+      font-size: 14px;
+      color: #fecaca;
+    }
+
+    /* Start Screen */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .stat-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-size: 22px;
+      color: var(--text);
+    }
+
+    .stat-tile span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .rules-list {
+      margin: 16px 0 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .rules-list h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    .rules-list ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+    }
+
+    .rules-list li + li {
+      margin-top: 5px;
+    }
+
+    .footer-link-row {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .text-link {
+      color: var(--text-muted);
+      font-size: 13px;
+      text-decoration: underline;
+      background: none;
+      padding: 6px 10px;
+    }
+
+    /* Game Screen */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .media-stage {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .vinyl-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 14px;
+      background: #111520;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .vinyl-disc {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, var(--accent) 0 11px, #111318 11px 14px, #252b3b 14px 23px, #171b26 23px 26px, #2d3548 26px 31px);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+    }
+
+    .vinyl-disc.spinning {
+      animation: spin 2.2s linear infinite;
+    }
+
+    .reveal-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .media-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .media-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .media-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 3px 0 0;
+      word-break: break-word;
+    }
+
+    .audio-bar-wrap {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .audio-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.05s linear;
+    }
+
+    .listen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .listen-btn {
+      min-height: 58px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .listen-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-3);
+    }
+
+    .listen-btn.used {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .listen-btn.playing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .listen-btn .dur {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .listen-btn .pts {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .listen-btn.playing .pts {
+      color: #ffd0be;
+    }
+
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .apple-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(250, 45, 72, 0.14);
+      border: 1px solid rgba(250, 45, 72, 0.45);
+      color: #ff8fa0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .apple-link:hover {
+      background: rgba(250, 45, 72, 0.24);
+    }
+
+    .stop-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .audio-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: -6px 0 12px;
+      min-height: 18px;
+    }
+
+    .lock-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-3);
+    }
+
+    .choice-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-3);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .choice-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .choice-th {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .choice-en {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .choice-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      opacity: 1 !important;
+    }
+
+    .choice-btn.correct .choice-letter {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .choice-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      opacity: 1 !important;
+    }
+
+    .choice-btn.wrong .choice-letter {
+      background: var(--red);
+      color: #450a0a;
+    }
+
+    .reveal-banner {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .reveal-banner.ok {
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #bbf7d0;
+    }
+
+    .reveal-banner.no {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
+
+    .next-wrap {
+      margin-top: 14px;
+    }
+
+    /* Summary Screen */
+    .summary-score-box {
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .summary-score-box .big-score {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .summary-item-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .summary-item-title {
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .summary-item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Edit Mode (?edit=1) */
+    .edit-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .edit-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .edit-search {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .edit-dur-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .edit-dur-bar span {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .dur-chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dur-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .edit-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .edit-item + .edit-item {
+      margin-top: 10px;
+    }
+
+    .edit-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .edit-song-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .edit-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 3px 0 0;
+      line-height: 1.45;
+    }
+
+    .edit-meta strong {
+      color: #e2e8f0;
+    }
+
+    .edit-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .edit-range {
+      flex: 1;
+      min-width: 130px;
+      accent-color: var(--accent);
+      height: 32px;
+    }
+
+    .edit-num {
+      width: 64px;
+      min-height: 40px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .edit-play-btn {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .edit-play-btn.playing {
+      background: var(--red);
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      color: #86efac;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .json-preview {
+      width: 100%;
+      min-height: 120px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      resize: vertical;
+    }
+
+    .unmatched-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      font-size: 13px;
+    }
+
+    .unmatched-item + .unmatched-item {
+      margin-top: 8px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="brand-header">
+      <div class="brand-title">
+        <div class="brand-badge">TC</div>
+        <div>
+          <h1>ทายเพลง Tattoo Colour</h1>
+          <p>สังกัด Smallroom • เกมทายเพลงจากเสียงตัวอย่าง</p>
+        </div>
+      </div>
+      <span id="modeBadge" class="pill pill-accent">10 ข้อ</span>
+    </header>
+
+    <!-- หน้าจอโหลด / ข้อผิดพลาด -->
+    <section id="loadingScreen" class="card">
+      <div id="loadingBox" class="center-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loadingTitle" class="status-text">กำลังเชื่อมต่อคลังเพลง iTunes...</p>
+        <p id="loadingSub" class="status-sub">ขั้นที่ 1/2: ค้นหาเพลง Tattoo Colour</p>
+      </div>
+      <div id="errorBox" class="center-box hidden">
+        <p class="status-text">ไม่สามารถเริ่มเกมได้</p>
+        <div id="errorReason" class="error-box"></div>
+        <button id="retryBtn" type="button" class="btn-primary">ลองใหม่อีกครั้ง</button>
+      </div>
+    </section>
+
+    <!-- หน้าจอเริ่มต้น -->
+    <section id="startScreen" class="card hidden">
+      <h2 class="section-title">พร้อมทายเพลงแทททูคัลเลอร์หรือยัง?</h2>
+      <div class="hero-stats">
+        <div class="stat-tile">
+          <strong id="statMatched">0</strong>
+          <span>เพลงพร้อมเล่น (จาก 96 เพลง)</span>
+        </div>
+        <div class="stat-tile">
+          <strong id="statRoundSize">10</strong>
+          <span>ข้อต่อรอบ (เต็ม 100 คะแนน)</span>
+        </div>
+      </div>
+      <div class="rules-list">
+        <h3>กติกาการเล่นและการคิดคะแนน</h3>
+        <ul>
+          <li>รอบละ 10 ข้อไม่ซ้ำกัน ตอบแบบ 4 ตัวเลือกจากรายชื่อเพลงของวง</li>
+          <li><strong>ต้องกดฟังอย่างน้อย 1 ครั้งก่อนตอบ</strong> ฟังซ้ำได้ไม่จำกัด ไม่หักคะแนนเพิ่ม</li>
+          <li>คะแนนคิดตามช่วงเวลาที่ยาวที่สุดที่กดฟัง: <strong>0.5 วิ = 10</strong> / <strong>3 วิ = 6</strong> / <strong>5 วิ = 4</strong> / <strong>10 วิ = 2</strong> คะแนน</li>
+          <li>ตอบผิดได้ <strong>0 คะแนน</strong></li>
+        </ul>
+      </div>
+      <button id="startGameBtn" type="button" class="btn-primary">เริ่มเล่นเกม</button>
+      <div class="footer-link-row">
+        <button id="openEditFromStartBtn" type="button" class="text-link">เปิดโหมดแก้ไขจุดเริ่มเพลง (?edit=1)</button>
+      </div>
+    </section>
+
+    <!-- หน้าจอเล่นเกม -->
+    <section id="gameScreen" class="card hidden">
+      <div class="topbar">
+        <span id="questionCounter" class="pill">ข้อ 1 / 10</span>
+        <span id="scoreCounter" class="pill pill-accent">คะแนน: 0</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="media-stage">
+        <div class="vinyl-wrap" id="artworkWrap">
+          <div class="vinyl-disc" id="vinylDisc"></div>
+        </div>
+        <div class="media-info">
+          <div id="mediaKicker" class="media-kicker">เพลงปริศนา</div>
+          <h2 id="mediaTitle" class="media-title">กดปุ่มด้านล่างเพื่อฟังตัวอย่าง</h2>
+          <p id="mediaSub" class="media-sub">ยิ่งฟังสั้น ยิ่งได้คะแนนเยอะ</p>
+          <div class="audio-bar-wrap">
+            <div id="audioBarFill" class="audio-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="listen-grid" id="listenGrid">
+        <button type="button" class="listen-btn" data-dur="0.5" data-pts="10">
+          <span class="dur">ฟัง 0.5 วิ</span>
+          <span class="pts">10 คะแนน</span>
+        </button>
+        <button type="button" class="listen-btn" data-dur="3" data-pts="6">
+          <span class="dur">ฟัง 3 วิ</span>
+          <span class="pts">6 คะแนน</span>
+        </button>
+        <button type="button" class="listen-btn" data-dur="5" data-pts="4">
+          <span class="dur">ฟัง 5 วิ</span>
+          <span class="pts">4 คะแนน</span>
+        </button>
+        <button type="button" class="listen-btn" data-dur="10" data-pts="2">
+          <span class="dur">ฟัง 10 วิ</span>
+          <span class="pts">2 คะแนน</span>
+        </button>
+      </div>
+
+      <div class="audio-controls-row">
+        <a
+          id="appleMusicLink"
+          class="apple-link"
+          href="https://music.apple.com/th/artist/tattoo-colour/286856254"
+          target="_blank"
+          rel="noopener noreferrer"
+        >ฟังบน Apple Music ↗</a>
+        <button id="stopAudioBtn" type="button" class="stop-btn hidden">หยุดเสียง</button>
+      </div>
+      <div id="audioStatusNote" class="audio-note"></div>
+
+      <div id="lockBanner" class="lock-banner">กดฟังตัวอย่างอย่างน้อย 1 ครั้งเพื่อปลดล็อกตัวเลือก</div>
+      <div id="choicesList" class="choices-list"></div>
+
+      <div id="revealBanner" class="reveal-banner hidden">
+        <span id="revealMessage"></span>
+        <span id="revealPoints"></span>
+      </div>
+
+      <div id="nextWrap" class="next-wrap hidden">
+        <button id="nextQuestionBtn" type="button" class="btn-primary">ข้อถัดไป</button>
+      </div>
+    </section>
+
+    <!-- หน้าจอสรุปผล -->
+    <section id="summaryScreen" class="card hidden">
+      <h2 class="section-title">สรุปผลคะแนนรอบนี้</h2>
+      <div class="summary-score-box">
+        <div id="finalScore" class="big-score">0 / 100</div>
+        <p id="finalSubtitle" class="status-sub"></p>
+      </div>
+      <div id="summaryList" class="summary-list"></div>
+      <button id="playAgainBtn" type="button" class="btn-primary">เล่นรอบใหม่</button>
+      <div class="footer-link-row">
+        <button id="openEditFromSummaryBtn" type="button" class="text-link">เปิดโหมดแก้ไขจุดเริ่มเพลง (?edit=1)</button>
+      </div>
+    </section>
+
+    <!-- โหมดแก้ไข ?edit=1 -->
+    <section id="editScreen" class="hidden">
+      <div class="card">
+        <h2 class="section-title">โหมดแก้ไขจุดเริ่มเพลง (?edit=1)</h2>
+        <p id="editStatsText" class="status-sub" style="margin-bottom: 12px;"></p>
+        <div class="edit-toolbar">
+          <div class="edit-actions">
+            <button id="copyJsonBtn" type="button" class="btn-primary" style="min-height: 48px; font-size: 14px;">คัดลอก JSON (CLIP_STARTS)</button>
+            <button id="backToGameBtn" type="button" class="btn-secondary">กลับหน้าเล่นเกม</button>
+          </div>
+          <div class="edit-actions">
+            <button id="toggleJsonBoxBtn" type="button" class="btn-secondary" style="font-size: 13px;">แสดง/ซ่อน JSON</button>
+            <button id="resetLocalBtn" type="button" class="btn-secondary" style="font-size: 13px;">ล้างค่าที่แก้ในเครื่อง</button>
+          </div>
+          <div id="copyFeedback" class="copy-feedback"></div>
+          <textarea id="jsonPreviewBox" class="json-preview hidden" readonly aria-label="JSON CLIP_STARTS"></textarea>
+          <input id="editSearchInput" type="search" class="edit-search" placeholder="ค้นหาชื่อเพลง หรือชื่ออัลบั้ม..." />
+          <div class="edit-dur-bar">
+            <span>ทดลองฟัง:</span>
+            <button type="button" class="dur-chip active" data-edit-dur="0.5">0.5 วิ</button>
+            <button type="button" class="dur-chip" data-edit-dur="3">3 วิ</button>
+            <button type="button" class="dur-chip" data-edit-dur="5">5 วิ</button>
+            <button type="button" class="dur-chip" data-edit-dur="10">10 วิ</button>
+            <button id="editStopBtn" type="button" class="stop-btn hidden" style="min-height: 36px;">หยุด</button>
+          </div>
+        </div>
+        <div id="editAudioNote" class="audio-note"></div>
+        <div id="editMatchedList"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="unmatchedHeading" class="section-title">เพลงที่จับคู่ไม่ได้ (0 เพลง)</h2>
+        <p class="status-sub" style="margin-bottom: 12px;">เพลงด้านล่างจะไม่ถูกนำไปสุ่มเป็นข้อสอบในเกม</p>
+        <div id="editUnmatchedList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    // =========================================================================
+    // 1. ค่าคงที่หลักของเกม
+    // =========================================================================
+    const ARTIST_ID = "286856254";
+    const ARTIST_APPLE_MUSIC_URL = "https://music.apple.com/th/artist/tattoo-colour/286856254";
+    const LOCAL_STORAGE_KEY = "tattoo_colour_clip_starts_v1";
+    const MAX_QUESTIONS_PER_ROUND = 10;
+    const MIN_MATCHED_SONGS = 4;
+    const LISTEN_OPTIONS = [
+      { duration: 0.5, points: 10 },
+      { duration: 3, points: 6 },
+      { duration: 5, points: 4 },
+      { duration: 10, points: 2 }
+    ];
+
+    // วินาทีเริ่มต้นของแต่ละเพลง (0-20 วินาที) คัดลอก JSON จาก ?edit=1 มาวางแทนที่นี่ได้
+    const CLIP_STARTS = {};
+
+    // รายชื่อเพลงที่ยืนยันแล้วครบทั้ง 96 เพลง (กำหนด id ตายตัว)
+    const SONGS = [
+      // Hong Ser (2006) - 10 เพลง
+      { id: "hs_01_akat_ron", th: "อากาศร้อนๆ", en: "", album: "Hong Ser", year: 2006, type: "อัลบั้มสตูดิโอ" },
+      { id: "hs_02_fah", th: "ฟ้า", en: "", album: "Hong Ser", year: 2006, type: "อัลบั้มสตูดิโอ" },
+      { id: "hs_03_one_night_stand", th: "One Night Stand", en: "One Night Stand", album: "Hong Ser", year: 2006, type: "อัลบั้มสตูดิโอ" },
+      { id: "hs_04_fak_tee", th: "ฝากที", en: "", album: "Hong Ser", year: 2006, type: "อัลบั้มสตูดิโอ" },
+      { id: "hs_05_sing_tee_saen_dee", th: "สิ่งที่แสนดี", en: "", album: "Hong Ser", year: 2006, type: "อัลบั้มสตูดิโอ" },
+      { id: "hs_06_klua", th: "กลัว", en: "", album: "Hong Ser", year: 2006, type: "อัลบั้มสตูดิโอ" },
+      { id: "hs_07_roy_joob", th: "รอยจูบ", en: "", album: "Hong Ser", year: 2006, type: "อัลบั้มสตูดิโอ" },
+      { id: "hs_08_like", th: "Like", en: "Like", album: "Hong Ser", year: 2006, type: "อัลบั้มสตูดิโอ" },
+      { id: "hs_09_roo_mai_ja", th: "รู้มั้ยจ๊ะ", en: "", album: "Hong Ser", year: 2006, type: "อัลบั้มสตูดิโอ" },
+      { id: "hs_10_koh_rang_hang_rak", th: "เกาะร้าง ห่างรัก", en: "", album: "Hong Ser", year: 2006, type: "อัลบั้มสตูดิโอ" },
+
+      // ชุดที่ 8 จงเพราะ (2008) - 10 เพลง
+      { id: "jp_01_kohok", th: "โกหก", en: "", album: "ชุดที่ 8 จงเพราะ", year: 2008, type: "อัลบั้มสตูดิโอ" },
+      { id: "jp_02_okart_sutthai", th: "โอกาสสุดท้าย", en: "", album: "ชุดที่ 8 จงเพราะ", year: 2008, type: "อัลบั้มสตูดิโอ" },
+      { id: "jp_03_jam_tammai", th: "จำทำไม", en: "", album: "ชุดที่ 8 จงเพราะ", year: 2008, type: "อัลบั้มสตูดิโอ" },
+      { id: "jp_04_kha_moo", th: "ขาหมู", en: "", album: "ชุดที่ 8 จงเพราะ", year: 2008, type: "อัลบั้มสตูดิโอ" },
+      { id: "jp_05_chan_rak_ther", th: "ฉันรักเธอ (feat. ฟักกลิ้ง ฮีโร่)", en: "", album: "ชุดที่ 8 จงเพราะ", year: 2008, type: "อัลบั้มสตูดิโอ / ฟีเจอริ่ง" },
+      { id: "jp_06_cinderella", th: "Cinderella", en: "Cinderella", album: "ชุดที่ 8 จงเพราะ", year: 2008, type: "อัลบั้มสตูดิโอ" },
+      { id: "jp_07_nok_noi", th: "นกน้อย", en: "", album: "ชุดที่ 8 จงเพราะ", year: 2008, type: "อัลบั้มสตูดิโอ" },
+      { id: "jp_08_perd_pleng_nai", th: "เปิดเพลงไหน เปิดเมื่อไหร่ ก็ยังสวยงาม", en: "", album: "ชุดที่ 8 จงเพราะ", year: 2008, type: "อัลบั้มสตูดิโอ" },
+      { id: "jp_09_baan_khong_chan", th: "บ้านของฉัน", en: "", album: "ชุดที่ 8 จงเพราะ", year: 2008, type: "อัลบั้มสตูดิโอ" },
+      { id: "jp_10_pleng_sutthai", th: "เพลงสุดท้าย", en: "", album: "ชุดที่ 8 จงเพราะ", year: 2008, type: "อัลบั้มสตูดิโอ" },
+
+      // ตรงแนวๆ (2010) - 10 เพลง
+      { id: "tn_01_khon_suay", th: "คนสวย", en: "", album: "ตรงแนวๆ", year: 2010, type: "อัลบั้มสตูดิโอ" },
+      { id: "tn_02_ther_mai_art", th: "เธอไม่อาจเอารักไปจากหัวใจ", en: "", album: "ตรงแนวๆ", year: 2010, type: "อัลบั้มสตูดิโอ" },
+      { id: "tn_03_ruea_samran", th: "เรือสำราญ", en: "", album: "ตรงแนวๆ", year: 2010, type: "อัลบั้มสตูดิโอ" },
+      { id: "tn_04_lab_sud_yod", th: "ลับสุดยอด", en: "", album: "ตรงแนวๆ", year: 2010, type: "อัลบั้มสตูดิโอ" },
+      { id: "tn_05_khae_nan_jing_jing", th: "แค่นั้นจริงๆ (feat. สกุลชาย จูฑะพล)", en: "", album: "ตรงแนวๆ", year: 2010, type: "อัลบั้มสตูดิโอ / ฟีเจอริ่ง" },
+      { id: "tn_06_rak_raek_phob", th: "รักแรกพบ", en: "", album: "ตรงแนวๆ", year: 2010, type: "อัลบั้มสตูดิโอ" },
+      { id: "tn_07_yom_laew", th: "ยอมแล้ว", en: "", album: "ตรงแนวๆ", year: 2010, type: "อัลบั้มสตูดิโอ" },
+      { id: "tn_08_prae_phok_phan", th: "แปรผกผัน", en: "", album: "ตรงแนวๆ", year: 2010, type: "อัลบั้มสตูดิโอ / ฟีเจอริ่ง (Cyndi Seui)" },
+      { id: "tn_09_laew_tae", th: "แล้วแต่", en: "", album: "ตรงแนวๆ", year: 2010, type: "อัลบั้มสตูดิโอ" },
+      { id: "tn_10_porn_sawan", th: "พรสวรรค์ (feat. ชาตรี คงสุวรรณ)", en: "", album: "ตรงแนวๆ", year: 2010, type: "อัลบั้มสตูดิโอ / ฟีเจอริ่ง" },
+
+      // Pop Dad (2014) - 13 เพลง
+      { id: "pd_01_ther_tong_mee_chan", th: "เธอต้องมีฉัน", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+      { id: "pd_02_pleng_khong_rao", th: "เพลงของเรา", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+      { id: "pd_03_khuen_nee_sabai", th: "คืนนี้สบาย", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+      { id: "pd_04_jak_kan_duay_dee", th: "จากกันด้วยดี (feat. Soul After Six)", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ / ฟีเจอริ่ง" },
+      { id: "pd_05_jeb_laew_mai_jam", th: "เจ็บแล้วไม่จำ", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+      { id: "pd_06_chao_phraya", th: "เจ้าพระยา", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+      { id: "pd_07_sutthai_laew_ther_tong_pai", th: "สุดท้ายแล้วเธอต้องไป", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+      { id: "pd_08_ploe_pai", th: "เผลอไป", en: "Friend With Benefit", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+      { id: "pd_09_khon_on_wai", th: "คนอ่อนไหว", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+      { id: "pd_10_son_ha", th: "ซ่อนหา", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+      { id: "pd_11_yak_roo_samer_ma", th: "อยากรู้.. เสมอมา (feat. Greasy Café)", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ / ฟีเจอริ่ง" },
+      { id: "pd_12_rap", th: "แร็พ", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+      { id: "pd_13_ton_chib", th: "ต้นฉิบ", en: "", album: "Pop Dad", year: 2014, type: "อัลบั้มสตูดิโอ" },
+
+      // สัตว์จริง (2017) - 13 เพลง
+      { id: "sj_01_lab_luek", th: "หลับลึก", en: "", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_02_phadet_girl", th: "เผด็จเกิร์ล", en: "No Reason", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_03_neramit_eng", th: "เนรมิตเอง", en: "", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_04_rot_fai", th: "รถไฟ", en: "", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_05_no_1", th: "No.1", en: "No.1", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_06_tee_prajam", th: "ที่ประจำ", en: "", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_07_yen_wai_kon", th: "เย็นไว้ก่อน (feat. ละอองฟอง)", en: "", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ / ฟีเจอริ่ง" },
+      { id: "sj_08_rong_tao_kao", th: "รองเท้าเก่า", en: "OLD STUFF", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_09_yang_eek", th: "ยังอีก", en: "", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_10_khit_thueng_kon_chana", th: "คิดถึงก่อน...ชนะ", en: "", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_11_wai_thong", th: "วัยทอง", en: "", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_12_morning_man", th: "Morning Man", en: "Morning Man", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+      { id: "sj_13_anyone_before", th: "Anyone Before (Alternate Track)", en: "Anyone Before", album: "สัตว์จริง", year: 2017, type: "อัลบั้มสตูดิโอ" },
+
+      // เรือนแพ ชุดที่ 6 (2022) - 10 เพลง
+      { id: "rp_01_ron_khong", th: "ร้อนของ", en: "", album: "เรือนแพ ชุดที่ 6", year: 2022, type: "อัลบั้มสตูดิโอ" },
+      { id: "rp_02_supercarcare", th: "SuperCarCare (feat. D Gerrard)", en: "SuperCarCare", album: "เรือนแพ ชุดที่ 6", year: 2022, type: "อัลบั้มสตูดิโอ / ฟีเจอริ่ง" },
+      { id: "rp_03_tang_jai_rian", th: "ตั้งใจเรียน", en: "", album: "เรือนแพ ชุดที่ 6", year: 2022, type: "อัลบั้มสตูดิโอ" },
+      { id: "rp_04_ya_yoo_loei", th: "อย่าอยู่เลย", en: "", album: "เรือนแพ ชุดที่ 6", year: 2022, type: "อัลบั้มสตูดิโอ" },
+      { id: "rp_05_sao_thoe", th: "เซาเถอะ", en: "", album: "เรือนแพ ชุดที่ 6", year: 2022, type: "อัลบั้มสตูดิโอ" },
+      { id: "rp_06_songkhram_yen", th: "สงครามเย็น", en: "Coldwar", album: "เรือนแพ ชุดที่ 6", year: 2022, type: "อัลบั้มสตูดิโอ" },
+      { id: "rp_07_ya_rong_ai_khao", th: "อย่าร้องอายเค้า", en: "Don't Cry", album: "เรือนแพ ชุดที่ 6", year: 2022, type: "อัลบั้มสตูดิโอ" },
+      { id: "rp_08_jai_kere", th: "ใจเกเร", en: "", album: "เรือนแพ ชุดที่ 6", year: 2022, type: "อัลบั้มสตูดิโอ" },
+      { id: "rp_09_laew_tae_mae_khun", th: "แล้วแต่แม่คุณ", en: "My Lady", album: "เรือนแพ ชุดที่ 6", year: 2022, type: "อัลบั้มสตูดิโอ" },
+      { id: "rp_10_ruean_phae", th: "เรือนแพ", en: "", album: "เรือนแพ ชุดที่ 6", year: 2022, type: "อัลบั้มสตูดิโอ" },
+
+      // Fitness Pop (2026) - 10 เพลง
+      { id: "fp_01_nak_klam", th: "นักกล้าม", en: "Weigh Mother", album: "Fitness Pop", year: 2026, type: "อัลบั้มสตูดิโอ" },
+      { id: "fp_02_karaoke", th: "คาราโอเกะ", en: "Karaoke", album: "Fitness Pop", year: 2026, type: "อัลบั้มสตูดิโอ" },
+      { id: "fp_03_1_100", th: "1-100", en: "1-100", album: "Fitness Pop", year: 2026, type: "อัลบั้มสตูดิโอ" },
+      { id: "fp_04_ther_khue_sing_tee_suay_ngam", th: "เธอคือสิ่งที่สวยงาม", en: "Miss Uni", album: "Fitness Pop", year: 2026, type: "อัลบั้มสตูดิโอ" },
+      { id: "fp_05_chob_jang_wa", th: "ชอบจังว่ะ", en: "Ricky Latin", album: "Fitness Pop", year: 2026, type: "อัลบั้มสตูดิโอ" },
+      { id: "fp_06_single_coil", th: "ซิงเกิลคอย", en: "Single Coil", album: "Fitness Pop", year: 2026, type: "อัลบั้มสตูดิโอ" },
+      { id: "fp_07_kreng", th: "เกร็ง (ร่วมกับ Tilly Birds)", en: "Tense", album: "Fitness Pop", year: 2026, type: "อัลบั้มสตูดิโอ / ฟีเจอริ่ง" },
+      { id: "fp_08_kho_hai_rao_thang_khu_chok_dee", th: "ขอให้เราทั้งคู่โชคดี", en: "Good Luck to The Both of Us", album: "Fitness Pop", year: 2026, type: "อัลบั้มสตูดิโอ" },
+      { id: "fp_09_baan_phi_plob", th: "บ้านผีปลอบ (feat. แจ็ค The Ghost Radio)", en: "Ghost Pop", album: "Fitness Pop", year: 2026, type: "อัลบั้มสตูดิโอ / ฟีเจอริ่ง" },
+      { id: "fp_10_jon_pa", th: "โจรป่า", en: "Wild Criminal", album: "Fitness Pop", year: 2026, type: "อัลบั้มสตูดิโอ" },
+
+      // ซิงเกิล / ฟีเจอริ่ง / โฆษณา / OST / โปรเจกต์พิเศษ - 20 เพลง
+      { id: "sp_01_phae_khon_suay", th: "แพ้คนสวย", en: "", album: "Sanamluang Connects Pt. 02", year: 2007, type: "ซิงเกิล / โปรเจกต์พิเศษ" },
+      { id: "sp_02_phrom_namta", th: "พร้อมน้ำตา", en: "", album: "Love Maker II by am:pm", year: 2009, type: "โปรเจกต์พิเศษ" },
+      { id: "sp_03_muea_ther_ma_song", th: "เมื่อเธอมาส่ง (POLYCAT feat. Tattoo Colour)", en: "", album: "ซิงเกิล (POLYCAT)", year: 2012, type: "เพลงฟีเจอริ่ง" },
+      { id: "sp_04_jam", th: "จำ (ดัง พันกร feat. Tattoo Colour)", en: "", album: "Funista (ดัง พันกร)", year: 2012, type: "เพลงฟีเจอริ่ง" },
+      { id: "sp_05_yok_mue", th: "ยกมือ", en: "", album: "ซิงเกิล (เพลงโฆษณา Rexona)", year: 2013, type: "เพลงโฆษณา" },
+      { id: "sp_06_krathang_dokmai", th: "กระถางดอกไม้ให้คุณ", en: "", album: "OST. คาราบาว เดอะซีรีส์", year: 2013, type: "เพลงประกอบละคร" },
+      { id: "sp_07_sanya_na_fon", th: "สัญญาหน้าฝน", en: "", album: "OST. คาราบาว เดอะซีรีส์", year: 2013, type: "เพลงประกอบละคร" },
+      { id: "sp_08_tua_rai", th: "ตัวร้าย", en: "", album: "OST. กุหลาบร้ายของนายตะวัน", year: 2014, type: "เพลงประกอบละคร" },
+      { id: "sp_09_chan_yang_yoo", th: "ฉันยังอยู่ (feat. ป๊อบ ปองกูล)", en: "", album: "โปรเจกต์ Band On The Run", year: 2015, type: "เพลงฟีเจอริ่ง / โปรเจกต์พิเศษ" },
+      { id: "sp_10_hom_lalai", th: "หอมละลาย (feat. ใหม่ ดาวิกา)", en: "", album: "เพลงโฆษณา Comfort", year: 2016, type: "เพลงโฆษณา / ฟีเจอริ่ง" },
+      { id: "sp_11_muen_kham_la", th: "หมื่นคำลา", en: "", album: "โปรเจกต์ คนละเพลง", year: 2017, type: "โปรเจกต์พิเศษ" },
+      { id: "sp_12_rak_diao", th: "รักเดียว", en: "", album: "Tribute to พงษ์สิทธิ์ คำภีร์", year: 2017, type: "ซิงเกิล / โปรเจกต์พิเศษ" },
+      { id: "sp_13_stupid_game", th: "Stupid Game (อ๊อฟ ปองศักดิ์ feat. Tattoo Colour)", en: "Stupid Game", album: "ซิงเกิล (อ๊อฟ ปองศักดิ์)", year: 2018, type: "เพลงฟีเจอริ่ง" },
+      { id: "sp_14_lets_go", th: "Let's Go (Rockation Version) (Clash, Zeal & Tattoo Colour)", en: "Let's Go (Rockation Version)", album: "ซิงเกิลคอนเสิร์ต Rockation", year: 2019, type: "ซิงเกิล / ฟีเจอริ่ง" },
+      { id: "sp_15_fantasy", th: "Fantasy (F.HERO feat. Tattoo Colour)", en: "Fantasy", album: "INTO THE NEW ERA (F.HERO)", year: 2019, type: "เพลงฟีเจอริ่ง" },
+      { id: "sp_16_tha_ther_mai_wai", th: "ถ้าเธอไม่ไหว (SERIOUS BACON x TATTOO COLOUR)", en: "", album: "ซิงเกิล", year: 2023, type: "เพลงฟีเจอริ่ง" },
+      { id: "sp_17_every_day", th: "Every Day", en: "Every Day", album: "ซิงเกิล", year: 2023, type: "ซิงเกิล" },
+      { id: "sp_18_khae_yang_mee_ther", th: "แค่ยัง... (มีเธอ)", en: "", album: "OST. JACK&JOKER U STEAL MY HEART", year: 2024, type: "เพลงประกอบละคร / ซีรีส์" },
+      { id: "sp_19_yak_mong_ther_nai_ngae_rai", th: "อยากมองเธอในแง่ร้าย", en: "", album: "ซิงเกิล The Baking Room", year: 2025, type: "ซิงเกิล" },
+      { id: "sp_20_toem_noi", th: "เติมหน่อย", en: "", album: "ซิงเกิล (เพลงโฆษณา อายิโนะโมะโต๊ะ)", year: 2026, type: "เพลงโฆษณา" }
+    ];
+
+    // =========================================================================
+    // 2. สถานะของแอปและตัวควบคุมเสียง
+    // =========================================================================
+    const state = {
+      isEditMode: new URLSearchParams(window.location.search).get("edit") === "1",
+      localClipStarts: {},
+      matchedSongs: [],
+      unmatchedSongs: [],
+      editTestDuration: 0.5,
+      editPlayingSongId: null,
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      hasListened: false,
+      maxDurationUsed: 0,
+      isRevealed: false,
+      selectedSongId: null,
+      history: []
+    };
+
+    const audioState = {
+      mode: "webaudio", // "webaudio" หรือ "html5"
+      ctx: null,
+      bufferCache: new Map(),
+      inFlightFetches: new Map(),
+      activeSource: null,
+      activeGain: null,
+      htmlAudio: null,
+      htmlAudioUnlocked: false,
+      isPlaying: false,
+      playToken: 0,
+      stopTimerId: null,
+      rafId: null,
+      activeButton: null
+    };
+
+    // ตัวอ้างอิง DOM
+    const el = {
+      modeBadge: document.getElementById("modeBadge"),
+      loadingScreen: document.getElementById("loadingScreen"),
+      loadingBox: document.getElementById("loadingBox"),
+      loadingTitle: document.getElementById("loadingTitle"),
+      loadingSub: document.getElementById("loadingSub"),
+      errorBox: document.getElementById("errorBox"),
+      errorReason: document.getElementById("errorReason"),
+      retryBtn: document.getElementById("retryBtn"),
+
+      startScreen: document.getElementById("startScreen"),
+      statMatched: document.getElementById("statMatched"),
+      statRoundSize: document.getElementById("statRoundSize"),
+      startGameBtn: document.getElementById("startGameBtn"),
+      openEditFromStartBtn: document.getElementById("openEditFromStartBtn"),
+
+      gameScreen: document.getElementById("gameScreen"),
+      questionCounter: document.getElementById("questionCounter"),
+      scoreCounter: document.getElementById("scoreCounter"),
+      progressFill: document.getElementById("progressFill"),
+      artworkWrap: document.getElementById("artworkWrap"),
+      mediaKicker: document.getElementById("mediaKicker"),
+      mediaTitle: document.getElementById("mediaTitle"),
+      mediaSub: document.getElementById("mediaSub"),
+      audioBarFill: document.getElementById("audioBarFill"),
+      listenGrid: document.getElementById("listenGrid"),
+      appleMusicLink: document.getElementById("appleMusicLink"),
+      stopAudioBtn: document.getElementById("stopAudioBtn"),
+      audioStatusNote: document.getElementById("audioStatusNote"),
+      lockBanner: document.getElementById("lockBanner"),
+      choicesList: document.getElementById("choicesList"),
+      revealBanner: document.getElementById("revealBanner"),
+      revealMessage: document.getElementById("revealMessage"),
+      revealPoints: document.getElementById("revealPoints"),
+      nextWrap: document.getElementById("nextWrap"),
+      nextQuestionBtn: document.getElementById("nextQuestionBtn"),
+
+      summaryScreen: document.getElementById("summaryScreen"),
+      finalScore: document.getElementById("finalScore"),
+      finalSubtitle: document.getElementById("finalSubtitle"),
+      summaryList: document.getElementById("summaryList"),
+      playAgainBtn: document.getElementById("playAgainBtn"),
+      openEditFromSummaryBtn: document.getElementById("openEditFromSummaryBtn"),
+
+      editScreen: document.getElementById("editScreen"),
+      editStatsText: document.getElementById("editStatsText"),
+      copyJsonBtn: document.getElementById("copyJsonBtn"),
+      backToGameBtn: document.getElementById("backToGameBtn"),
+      toggleJsonBoxBtn: document.getElementById("toggleJsonBoxBtn"),
+      resetLocalBtn: document.getElementById("resetLocalBtn"),
+      copyFeedback: document.getElementById("copyFeedback"),
+      jsonPreviewBox: document.getElementById("jsonPreviewBox"),
+      editSearchInput: document.getElementById("editSearchInput"),
+      editStopBtn: document.getElementById("editStopBtn"),
+      editAudioNote: document.getElementById("editAudioNote"),
+      editMatchedList: document.getElementById("editMatchedList"),
+      unmatchedHeading: document.getElementById("unmatchedHeading"),
+      editUnmatchedList: document.getElementById("editUnmatchedList")
+    };
+
+    // =========================================================================
+    // 3. การจัดการ LocalStorage สำหรับวินาทีเริ่ม (ใช้ค่าในเครื่องก่อน CLIP_STARTS)
+    // =========================================================================
+    function clampStartSec(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return 0;
+      return Math.max(0, Math.min(20, Math.round(n)));
+    }
+
+    function loadLocalClipStarts() {
+      try {
+        const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+        const clean = {};
+        for (const key of Object.keys(parsed)) {
+          clean[key] = clampStartSec(parsed[key]);
+        }
+        return clean;
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveLocalClipStarts() {
+      try {
+        window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state.localClipStarts));
+      } catch (err) {
+        // ข้ามหากเบราว์เซอร์ปิดกั้น localStorage
+      }
+    }
+
+    function getClipStart(songId) {
+      if (Object.prototype.hasOwnProperty.call(state.localClipStarts, songId)) {
+        return clampStartSec(state.localClipStarts[songId]);
+      }
+      if (Object.prototype.hasOwnProperty.call(CLIP_STARTS, songId)) {
+        return clampStartSec(CLIP_STARTS[songId]);
+      }
+      return 0;
+    }
+
+    function setLocalClipStart(songId, sec) {
+      const clamped = clampStartSec(sec);
+      state.localClipStarts[songId] = clamped;
+      saveLocalClipStarts();
+      return clamped;
+    }
+
+    function buildExportClipStartsObject() {
+      const merged = {};
+      for (const song of SONGS) {
+        const val = getClipStart(song.id);
+        if (val > 0 || Object.prototype.hasOwnProperty.call(state.localClipStarts, song.id) || Object.prototype.hasOwnProperty.call(CLIP_STARTS, song.id)) {
+          merged[song.id] = val;
+        }
+      }
+      return merged;
+    }
+
+    // =========================================================================
+    // 4. ยูทิลิตี้การปรับชื่อและกฎการจับคู่ iTunes
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    // ตัดวงเล็บ, คำว่า feat./ft./ร่วมกับ, เว้นวรรค และเครื่องหมาย แต่คงสระและวรรณยุกต์ไทย (\p{L}\p{M}\p{N})
+    function normalizeTitle(str) {
+      if (!str) return "";
+      let s = String(str).normalize("NFC");
+      // ตัดวงเล็บทุกแบบ (รองรับวงเล็บซ้อนชั้นเดียวและหลายชุด)
+      let prev;
+      do {
+        prev = s;
+        s = s.replace(/\([^()]*\)|\[[^\[\]]*\]|（[^（）]*）/g, " ");
+      } while (s !== prev);
+      // ตัดส่วน feat. / ft. / ร่วมกับ และข้อความที่ตามหลัง
+      s = s.replace(/(?:^|\s)(?:feat\.?|ft\.?|featuring|ร่วมกับ)\b.*$/iu, " ");
+      s = s.replace(/(?:^|\s)ร่วมกับ.*$/u, " ");
+      // แปลงตัวเล็กและคงไว้เฉพาะตัวอักษร (\p{L}), สระ/วรรณยุกต์ (\p{M}), ตัวเลข (\p{N})
+      s = s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+      return s;
+    }
+
+    function normalizeCompact(str) {
+      if (!str) return "";
+      return String(str)
+        .normalize("NFC")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+    }
+
+    function isTattooColourRelated(track) {
+      const artist = normalizeCompact(track.artistName);
+      const name = normalizeCompact(track.trackName);
+      const hasTc = (text) => text.includes("tattoocolour") || text.includes("แทททูคัลเลอร์");
+      return hasTc(artist) || hasTc(name);
+    }
+
+    // คำคัดออกภาษาอังกฤษเทียบแบบเต็มคำ (\b...\b) ส่วนภาษาไทยเทียบวลีตรง
+    const EN_EXCLUDE_WORD_RE = /\b(?:live|acoustic|demo|remix|instrumental|tpo)\b/i;
+    const EN_EXCLUDE_PHRASE_RE = /\bmy\s+secret\s+folder\b/i;
+    const TH_EXCLUDE_RE = /(?:เบาได้เบา|กาลครั้ง)/u;
+
+    function shouldSkipTrack(track) {
+      const fields = [track.trackName || "", track.collectionName || ""];
+      for (const text of fields) {
+        if (EN_EXCLUDE_WORD_RE.test(text)) return true;
+        if (EN_EXCLUDE_PHRASE_RE.test(text)) return true;
+        if (TH_EXCLUDE_RE.test(text)) return true;
+      }
+      return false;
+    }
+
+    function extractParenTitleCandidates(trackName) {
+      const results = [];
+      if (!trackName) return results;
+      const re = /\(([^()]+)\)|\[([^\[\]]+)\]|（([^（）]+)）/g;
+      let match;
+      while ((match = re.exec(trackName)) !== null) {
+        const inner = (match[1] || match[2] || match[3] || "").trim();
+        if (!inner) continue;
+        if (/^(?:feat\.?|ft\.?|featuring|from\b|ost\b|single\b|alternate\b|ร่วมกับ)/i.test(inner)) continue;
+        const compact = normalizeCompact(inner);
+        if (compact.includes("tattoocolour") || compact.includes("แทททูคัลเลอร์")) continue;
+        const norm = normalizeTitle(inner);
+        if (norm) results.push(norm);
+      }
+      return results;
+    }
+
+    function isSingleCollection(track) {
+      const col = String(track.collectionName || "");
+      if (/\-\s*single\b|\bsingle\b/i.test(col)) return true;
+      const normCol = normalizeTitle(col);
+      const normTrack = normalizeTitle(track.trackName);
+      return Boolean(normCol && normTrack && normCol === normTrack);
+    }
+
+    function isAlbumMatch(song, track) {
+      const songAlbumRaw = String(song.album || "");
+      const normCol = normalizeTitle(track.collectionName || "");
+      if (!normCol) return false;
+      // หากระบุเพียง "ซิงเกิล" ไม่ถือว่าเป็นการจับคู่อัลบั้มสตูดิโอ
+      const normSongAlbum = normalizeTitle(songAlbumRaw);
+      if (!normSongAlbum || normSongAlbum === "ซิงเกิล") return false;
+      if (normCol === normSongAlbum) return true;
+      if (normSongAlbum.length >= 4 && (normCol.includes(normSongAlbum) || normSongAlbum.includes(normCol))) {
+        return true;
+      }
+      // กรณีชื่ออัลบั้มมีคำนำหน้า เช่น OST. / โปรเจกต์ / เพลงโฆษณา
+      const cleanedSongAlbum = normalizeTitle(
+        songAlbumRaw.replace(/^(?:OST\.?|โปรเจกต์|เพลงโฆษณา|ซิงเกิล|Tribute to)\s*/iu, "")
+      );
+      if (cleanedSongAlbum.length >= 4 && (normCol.includes(cleanedSongAlbum) || cleanedSongAlbum.includes(normCol))) {
+        return true;
+      }
+      return false;
+    }
+
+    function scoreTrackCandidate(song, track) {
+      let score = 0;
+      let matchReason = "เวอร์ชันสตูดิโออื่น";
+      const albumMatched = isAlbumMatch(song, track);
+      const singleMatched = isSingleCollection(track);
+
+      // กฎจัดอันดับ: 1) อัลบั้มที่ตรงก่อน -> 2) ซิงเกิล -> 3) แทร็กอื่นที่ผ่านเกณฑ์
+      if (albumMatched && !singleMatched) {
+        score += 1000;
+        matchReason = "ตรงอัลบั้ม";
+      } else if (albumMatched && singleMatched) {
+        score += 800;
+        matchReason = "ตรงอัลบั้ม/ซิงเกิล";
+      } else if (singleMatched) {
+        score += 500;
+        matchReason = "ซิงเกิล";
+      } else {
+        score += 200;
+      }
+
+      // คะแนนเสริม: ศิลปินหลักตรง Tattoo Colour
+      const artistNorm = normalizeCompact(track.artistName);
+      if (artistNorm === "tattoocolour" || artistNorm === "แทททูคัลเลอร์") {
+        score += 40;
+      } else if (artistNorm.includes("tattoocolour") || artistNorm.includes("แทททูคัลเลอร์")) {
+        score += 20;
+      }
+
+      // คะแนนเสริม: ปีที่ออกตรงหรือใกล้เคียง
+      if (track.releaseDate && song.year) {
+        const trackYear = Number(String(track.releaseDate).slice(0, 4));
+        if (trackYear === song.year) score += 15;
+      }
+
+      return { score, matchReason };
+    }
+
+    function matchSongsWithItunes(rawTracks) {
+      // ตัดรายการซ้ำด้วย trackId และคัดเฉพาะที่มี previewUrl
+      const byId = new Map();
+      for (const item of rawTracks) {
+        if (!item || item.wrapperType !== "track" || !item.previewUrl || !item.trackId) continue;
+        if (!byId.has(item.trackId)) {
+          byId.set(item.trackId, item);
+        }
+      }
+
+      const eligibleTracks = [];
+      const skippedCount = { notArtist: 0, excludedVersion: 0 };
+
+      for (const track of byId.values()) {
+        if (!isTattooColourRelated(track)) {
+          skippedCount.notArtist++;
+          continue;
+        }
+        if (shouldSkipTrack(track)) {
+          skippedCount.excludedVersion++;
+          continue;
+        }
+        const primaryNorm = normalizeTitle(track.trackName);
+        const parenNorms = extractParenTitleCandidates(track.trackName);
+        eligibleTracks.push({
+          track,
+          primaryNorm,
+          parenNorms
+        });
+      }
+
+      const matched = [];
+      const unmatched = [];
+
+      for (const song of SONGS) {
+        const songKeys = new Set();
+        const thNorm = normalizeTitle(song.th);
+        const enNorm = normalizeTitle(song.en);
+        if (thNorm) songKeys.add(thNorm);
+        if (enNorm) songKeys.add(enNorm);
+
+        const candidates = [];
+        for (const entry of eligibleTracks) {
+          let titleMatchPriority = 0;
+          if (entry.primaryNorm && songKeys.has(entry.primaryNorm)) {
+            titleMatchPriority = 100;
+          } else if (entry.parenNorms.some((p) => songKeys.has(p))) {
+            titleMatchPriority = 50;
+          }
+
+          if (titleMatchPriority > 0) {
+            const scored = scoreTrackCandidate(song, entry.track);
+            candidates.push({
+              track: entry.track,
+              totalScore: scored.score + titleMatchPriority,
+              matchReason: scored.matchReason
+            });
+          }
+        }
+
+        if (candidates.length === 0) {
+          unmatched.push({
+            ...song,
+            reason: "ไม่พบแทร็กที่ตรงชื่อเพลง (หรือมีเฉพาะเวอร์ชันที่คัดออก / ไม่มีเสียงตัวอย่างบน iTunes TH)"
+          });
+          continue;
+        }
+
+        candidates.sort((a, b) => b.totalScore - a.totalScore);
+        const best = candidates[0];
+        const t = best.track;
+        const artworkUrl = t.artworkUrl100
+          ? t.artworkUrl100.replace(/100x100bb/i, "300x300bb")
+          : "";
+
+        matched.push({
+          ...song,
+          trackId: t.trackId,
+          previewUrl: t.previewUrl,
+          artworkUrl,
+          trackViewUrl: t.trackViewUrl || ARTIST_APPLE_MUSIC_URL,
+          matchedTrackName: t.trackName || song.th,
+          matchedAlbumName: t.collectionName || "-",
+          matchedArtistName: t.artistName || "Tattoo Colour",
+          matchReason: best.matchReason
+        });
+      }
+
+      return { matched, unmatched, totalFetched: byId.size, eligibleCount: eligibleTracks.length, skippedCount };
+    }
+
+    // =========================================================================
+    // 5. การดึงข้อมูล iTunes ด้วย JSONP (Search + Artist Lookup ไม่ยิงถี่เกินไป)
+    // =========================================================================
+    let jsonpSeq = 0;
+
+    function fetchItunesJsonp(url, timeoutMs = 12000) {
+      return new Promise((resolve, reject) => {
+        const cbName = `__tcItunesJsonp_${Date.now()}_${++jsonpSeq}`;
+        const script = document.createElement("script");
+        let done = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try {
+            delete window[cbName];
+          } catch (e) {
+            window[cbName] = undefined;
+          }
+        };
+
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error("หมดเวลาเชื่อมต่อ iTunes API (Timeout)"));
+        }, timeoutMs);
+
+        window[cbName] = (data) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          cleanup();
+          if (data && Array.isArray(data.results)) {
+            resolve(data.results);
+          } else {
+            reject(new Error("รูปแบบข้อมูลจาก iTunes ไม่ถูกต้อง"));
+          }
+        };
+
+        script.onerror = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error("ไม่สามารถโหลดสคริปต์จาก iTunes ได้ (โปรดตรวจสอบอินเทอร์เน็ตหรือตัวบล็อกโฆษณา)"));
+        };
+
+        const sep = url.includes("?") ? "&" : "?";
+        script.src = `${url}${sep}callback=${cbName}`;
+        script.async = true;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function loadCatalogFromItunes() {
+      const searchUrl = "https://itunes.apple.com/search?term=tattoo+colour&entity=song&country=th&limit=200";
+      const lookupUrl = `https://itunes.apple.com/lookup?id=${ARTIST_ID}&entity=song&country=th&limit=200`;
+
+      const combined = [];
+      const errors = [];
+
+      el.loadingTitle.textContent = "กำลังเชื่อมต่อคลังเพลง iTunes...";
+      el.loadingSub.textContent = "ขั้นที่ 1/2: ค้นหาเพลง Tattoo Colour (Search)";
+      try {
+        const searchResults = await fetchItunesJsonp(searchUrl);
+        combined.push(...searchResults);
+      } catch (err) {
+        errors.push(`Search: ${err.message}`);
+      }
+
+      // หน่วงเวลาเล็กน้อยเพื่อไม่เรียก iTunes ถี่เกินไป
+      el.loadingSub.textContent = "ขั้นที่ 2/2: ดึงรายการเพลงเพิ่มเติมจากหน้าศิลปิน (Lookup)";
+      await sleep(550);
+
+      try {
+        const lookupResults = await fetchItunesJsonp(lookupUrl);
+        combined.push(...lookupResults);
+      } catch (err) {
+        errors.push(`Lookup: ${err.message}`);
+      }
+
+      if (combined.length === 0) {
+        throw new Error(`โหลดข้อมูลจาก iTunes ไม่สำเร็จ (${errors.join(" | ") || "ไม่มีข้อมูลตอบกลับ"})`);
+      }
+
+      return { rawTracks: combined, warnings: errors };
+    }
+
+    // =========================================================================
+    // 6. ระบบเสียง (Web Audio API แม่น 0.5 วิ + Fallback <audio> + iOS AudioSession)
+    // =========================================================================
+    const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+    function configureIosAudioSession() {
+      try {
+        if (typeof navigator !== "undefined" && navigator.audioSession) {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (err) {
+        // ข้ามหากเบราว์เซอร์ไม่รองรับการตั้งค่า audioSession
+      }
+    }
+
+    function ensureHtmlAudioElement() {
+      if (!audioState.htmlAudio) {
+        const audio = document.createElement("audio");
+        audio.preload = "auto";
+        audio.playsInline = true;
+        audio.setAttribute("playsinline", "");
+        audio.setAttribute("webkit-playsinline", "");
+        audioState.htmlAudio = audio;
+      }
+      return audioState.htmlAudio;
+    }
+
+    // เรียกแบบ Synchronous ภายใน Event คลิกของผู้ใช้เพื่อปลดล็อกเสียงบน iPhone Safari
+    function unlockAudioOnUserGesture() {
+      configureIosAudioSession();
+
+      // 1) ปลดล็อก Web Audio API
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          if (!audioState.ctx) {
+            audioState.ctx = new AudioCtx();
+          }
+          if (audioState.ctx.state === "suspended") {
+            audioState.ctx.resume().catch(() => {});
+          }
+          const silentBuf = audioState.ctx.createBuffer(1, 1, 22050);
+          const src = audioState.ctx.createBufferSource();
+          src.buffer = silentBuf;
+          src.connect(audioState.ctx.destination);
+          src.start(0);
+        } else {
+          audioState.mode = "html5";
+        }
+      } catch (err) {
+        audioState.mode = "html5";
+      }
+
+      // 2) ปลดล็อก <audio> สำรองเผื่อกรณี fetch ติด CORS แล้วต้องสลับมาใช้แบบ async
+      if (!audioState.htmlAudioUnlocked) {
+        const audio = ensureHtmlAudioElement();
+        try {
+          audio.src = SILENT_WAV_DATA_URI;
+          const p = audio.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              audio.pause();
+              audio.currentTime = 0;
+              audioState.htmlAudioUnlocked = true;
+            }).catch(() => {});
+          } else {
+            audio.pause();
+            audioState.htmlAudioUnlocked = true;
+          }
+        } catch (err) {
+          // ข้ามหากเล่นไฟล์เงียบไม่สำเร็จ
+        }
+      }
+    }
+
+    function stopCurrentAudio() {
+      audioState.playToken++;
+      audioState.isPlaying = false;
+
+      if (audioState.stopTimerId) {
+        clearTimeout(audioState.stopTimerId);
+        audioState.stopTimerId = null;
+      }
+      if (audioState.rafId) {
+        cancelAnimationFrame(audioState.rafId);
+        audioState.rafId = null;
+      }
+      if (audioState.activeSource) {
+        try {
+          audioState.activeSource.onended = null;
+          audioState.activeSource.stop(0);
+          audioState.activeSource.disconnect();
+        } catch (err) {
+          // ข้ามหากหยุดไปแล้ว
+        }
+        audioState.activeSource = null;
+      }
+      if (audioState.activeGain) {
+        try {
+          audioState.activeGain.disconnect();
+        } catch (err) {
+          // ข้าม
+        }
+        audioState.activeGain = null;
+      }
+      if (audioState.htmlAudio) {
+        try {
+          audioState.htmlAudio.pause();
+        } catch (err) {
+          // ข้าม
+        }
+      }
+
+      updatePlaybackVisuals(false, 0);
+      if (state.editPlayingSongId) {
+        state.editPlayingSongId = null;
+        refreshEditPlayButtons();
+      }
+      el.editStopBtn.classList.add("hidden");
+    }
+
+    function updatePlaybackVisuals(isPlaying, progressRatio) {
+      const disc = document.getElementById("vinylDisc");
+      if (disc) {
+        disc.classList.toggle("spinning", Boolean(isPlaying));
+      }
+      el.audioBarFill.style.width = `${Math.max(0, Math.min(100, progressRatio * 100))}%`;
+      el.stopAudioBtn.classList.toggle("hidden", !isPlaying);
+      if (!isPlaying) {
+        document.querySelectorAll(".listen-btn.playing").forEach((btn) => btn.classList.remove("playing"));
+      }
+    }
+
+    async function fetchAndDecodeBuffer(previewUrl) {
+      if (audioState.bufferCache.has(previewUrl)) {
+        return audioState.bufferCache.get(previewUrl);
+      }
+      if (audioState.inFlightFetches.has(previewUrl)) {
+        return audioState.inFlightFetches.get(previewUrl);
+      }
+
+      const promise = (async () => {
+        const resp = await fetch(previewUrl, { mode: "cors" });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+        const arrayBuf = await resp.arrayBuffer();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!audioState.ctx) {
+          audioState.ctx = new AudioCtx();
+        }
+        const decoded = await new Promise((resolve, reject) => {
+          const maybePromise = audioState.ctx.decodeAudioData(
+            arrayBuf.slice(0),
+            resolve,
+            reject
+          );
+          if (maybePromise && typeof maybePromise.then === "function") {
+            maybePromise.then(resolve).catch(reject);
+          }
+        });
+        audioState.bufferCache.set(previewUrl, decoded);
+        return decoded;
+      })();
+
+      audioState.inFlightFetches.set(previewUrl, promise);
+      try {
+        return await promise;
+      } finally {
+        audioState.inFlightFetches.delete(previewUrl);
+      }
+    }
+
+    function preloadSongAudio(song) {
+      if (!song || !song.previewUrl || audioState.mode !== "webaudio") return;
+      if (audioState.bufferCache.has(song.previewUrl)) return;
+      fetchAndDecodeBuffer(song.previewUrl).catch(() => {
+        // หากพรีโหลดติด CORS จะสลับไปใช้ <audio> เมื่อผู้ใช้กดเล่นจริง
+      });
+    }
+
+    function playBufferWithWebAudio(buffer, startSec, durationSec, token, onNote) {
+      const ctx = audioState.ctx;
+      if (ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
+
+      const safeStart = Math.max(0, Math.min(startSec, Math.max(0, buffer.duration - 0.25)));
+      const actualDuration = Math.max(0.1, Math.min(durationSec, buffer.duration - safeStart));
+
+      const source = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      source.buffer = buffer;
+
+      const now = ctx.currentTime;
+      const fade = Math.min(0.015, actualDuration / 4);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(1.0, now + fade);
+      gain.gain.setValueAtTime(1.0, Math.max(now + fade, now + actualDuration - fade));
+      gain.gain.linearRampToValueAtTime(0.0001, now + actualDuration);
+
+      source.connect(gain);
+      gain.connect(ctx.destination);
+
+      audioState.activeSource = source;
+      audioState.activeGain = gain;
+      audioState.isPlaying = true;
+
+      source.start(now, safeStart, actualDuration);
+      if (onNote) onNote(`กำลังเล่น ${actualDuration.toFixed(1)} วิ (เริ่มที่ ${safeStart} วิ • Web Audio API)`);
+
+      const startedPerf = performance.now();
+      const tick = () => {
+        if (token !== audioState.playToken) return;
+        const elapsed = (performance.now() - startedPerf) / 1000;
+        const ratio = Math.min(1, elapsed / actualDuration);
+        updatePlaybackVisuals(true, ratio);
+        if (elapsed < actualDuration) {
+          audioState.rafId = requestAnimationFrame(tick);
+        }
+      };
+      audioState.rafId = requestAnimationFrame(tick);
+
+      source.onended = () => {
+        if (token !== audioState.playToken) return;
+        stopCurrentAudio();
+        if (onNote) onNote("");
+      };
+
+      audioState.stopTimerId = setTimeout(() => {
+        if (token !== audioState.playToken) return;
+        stopCurrentAudio();
+        if (onNote) onNote("");
+      }, Math.ceil(actualDuration * 1000) + 80);
+    }
+
+    function playUrlWithHtmlAudio(previewUrl, startSec, durationSec, token, onNote) {
+      const audio = ensureHtmlAudioElement();
+      configureIosAudioSession();
+
+      const startPlaybackFromReady = () => {
+        if (token !== audioState.playToken) return;
+        const totalDur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
+        const safeStart = Math.max(0, Math.min(startSec, Math.max(0, totalDur - 0.25)));
+        const actualDuration = Math.max(0.1, Math.min(durationSec, totalDur - safeStart));
+
+        const beginTimerLoop = () => {
+          if (token !== audioState.playToken) return;
+          audioState.isPlaying = true;
+          if (onNote) onNote(`กำลังเล่น ${actualDuration.toFixed(1)} วิ (เริ่มที่ ${safeStart} วิ • โหมดเสียงสำรอง)`);
+
+          const startPos = audio.currentTime;
+          const startedAt = performance.now();
+          let moved = false;
+
+          const finish = () => {
+            if (token !== audioState.playToken) return;
+            stopCurrentAudio();
+            if (onNote) onNote("");
+          };
+
+          const tick = () => {
+            if (token !== audioState.playToken) return;
+            const deltaMedia = audio.currentTime - startPos;
+            const deltaWall = (performance.now() - startedAt) / 1000;
+            if (deltaMedia > 0.01) moved = true;
+            const elapsed = moved ? deltaMedia : deltaWall;
+            updatePlaybackVisuals(true, Math.min(1, elapsed / actualDuration));
+
+            if (elapsed >= actualDuration || audio.ended) {
+              finish();
+              return;
+            }
+            audioState.rafId = requestAnimationFrame(tick);
+          };
+
+          audioState.rafId = requestAnimationFrame(tick);
+          audioState.stopTimerId = setTimeout(finish, Math.ceil(actualDuration * 1000) + 400);
+        };
+
+        const runPlay = () => {
+          if (token !== audioState.playToken) return;
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(beginTimerLoop)
+              .catch(() => {
+                if (token !== audioState.playToken) return;
+                stopCurrentAudio();
+                if (onNote) onNote("แตะปุ่มฟังอีกครั้งเพื่อให้เบราว์เซอร์อนุญาตการเล่นเสียง");
+              });
+          } else {
+            beginTimerLoop();
+          }
+        };
+
+        try {
+          if (Math.abs(audio.currentTime - safeStart) > 0.08) {
+            const onSeeked = () => {
+              audio.removeEventListener("seeked", onSeeked);
+              runPlay();
+            };
+            audio.addEventListener("seeked", onSeeked, { once: true });
+            audio.currentTime = safeStart;
+          } else {
+            runPlay();
+          }
+        } catch (err) {
+          runPlay();
+        }
+      };
+
+      const isSameSrc = audio.src === previewUrl && audio.readyState >= 1;
+      if (isSameSrc) {
+        startPlaybackFromReady();
+      } else {
+        const onMeta = () => {
+          audio.removeEventListener("loadedmetadata", onMeta);
+          audio.removeEventListener("error", onErr);
+          startPlaybackFromReady();
+        };
+        const onErr = () => {
+          audio.removeEventListener("loadedmetadata", onMeta);
+          audio.removeEventListener("error", onErr);
+          if (token !== audioState.playToken) return;
+          stopCurrentAudio();
+          if (onNote) onNote("ไม่สามารถโหลดไฟล์เสียงตัวอย่างนี้ได้");
+        };
+        audio.addEventListener("loadedmetadata", onMeta, { once: true });
+        audio.addEventListener("error", onErr, { once: true });
+        audio.src = previewUrl;
+        audio.load();
+      }
+    }
+
+    async function playClip(song, startSec, durationSec, onNote) {
+      unlockAudioOnUserGesture();
+      stopCurrentAudio();
+      const token = ++audioState.playToken;
+
+      if (audioState.mode === "webaudio") {
+        // ถ้ามีในแคชแล้วเล่นทันทีแบบไม่ต้องรอ
+        const cached = audioState.bufferCache.get(song.previewUrl);
+        if (cached) {
+          playBufferWithWebAudio(cached, startSec, durationSec, token, onNote);
+          return;
+        }
+
+        if (onNote) onNote("กำลังโหลดเสียงตัวอย่าง...");
+        try {
+          const decoded = await fetchAndDecodeBuffer(song.previewUrl);
+          if (token !== audioState.playToken) return;
+          playBufferWithWebAudio(decoded, startSec, durationSec, token, onNote);
+          return;
+        } catch (err) {
+          // ติด CORS หรือถอดรหัสไม่ได้ -> สลับใช้ <audio> อัตโนมัติ
+          audioState.mode = "html5";
+          if (token !== audioState.playToken) return;
+        }
+      }
+
+      if (onNote) onNote("กำลังเตรียมเสียง (โหมดสำรอง)...");
+      playUrlWithHtmlAudio(song.previewUrl, startSec, durationSec, token, onNote);
+    }
+
+    // =========================================================================
+    // 7. ลอจิกเกมทายเพลง (10 ข้อไม่ซ้ำ, 4 ตัวเลือกจาก SONGS, คิดคะแนนตามช่วงยาวสุด)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getPointsForDuration(maxDuration) {
+      const found = LISTEN_OPTIONS.find((opt) => opt.duration === maxDuration);
+      return found ? found.points : 0;
+    }
+
+    function buildChoicesForSong(correctSong) {
+      const distractors = shuffleArray(SONGS.filter((s) => s.id !== correctSong.id)).slice(0, 3);
+      return shuffleArray([correctSong, ...distractors]);
+    }
+
+    function startNewRound() {
+      unlockAudioOnUserGesture();
+      stopCurrentAudio();
+
+      const count = Math.min(MAX_QUESTIONS_PER_ROUND, state.matchedSongs.length);
+      const picked = shuffleArray(state.matchedSongs).slice(0, count);
+
+      state.questions = picked.map((song) => ({
+        song,
+        choices: buildChoicesForSong(song)
+      }));
+      state.currentIndex = 0;
+      state.score = 0;
+      state.history = [];
+
+      showScreen("game");
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      stopCurrentAudio();
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+
+      state.hasListened = false;
+      state.maxDurationUsed = 0;
+      state.isRevealed = false;
+      state.selectedSongId = null;
+
+      el.modeBadge.textContent = `${total} ข้อ`;
+      el.questionCounter.textContent = `ข้อ ${state.currentIndex + 1} / ${total}`;
+      el.scoreCounter.textContent = `คะแนน: ${state.score}`;
+      el.progressFill.style.width = `${(state.currentIndex / total) * 100}%`;
+
+      // ก่อนเฉลย: ห้ามแสดงชื่อเพลงหรือปกอัลบั้ม
+      el.artworkWrap.innerHTML = '<div class="vinyl-disc" id="vinylDisc"></div>';
+      el.mediaKicker.textContent = `เพลงปริศนาข้อที่ ${state.currentIndex + 1}`;
+      el.mediaTitle.textContent = "กดปุ่มด้านล่างเพื่อฟังตัวอย่าง";
+      el.mediaSub.textContent = "ฟังซ้ำได้ไม่หักคะแนน คิดคะแนนตามช่วงที่ยาวที่สุดที่กด";
+      el.audioBarFill.style.width = "0%";
+      el.audioStatusNote.textContent = "";
+
+      // ลิงก์ Apple Music ก่อนเฉลย -> หน้าศิลปิน
+      el.appleMusicLink.href = ARTIST_APPLE_MUSIC_URL;
+      el.appleMusicLink.textContent = "ฟังบน Apple Music (หน้าศิลปิน) ↗";
+
+      // รีเซ็ตปุ่มฟัง
+      el.listenGrid.querySelectorAll(".listen-btn").forEach((btn) => {
+        btn.classList.remove("used", "playing");
+      });
+
+      // ล็อกตัวเลือกจนกว่าจะกดฟัง
+      el.lockBanner.classList.remove("hidden");
+      el.revealBanner.classList.add("hidden");
+      el.nextWrap.classList.add("hidden");
+
+      const letters = ["ก", "ข", "ค", "ง"];
+      el.choicesList.innerHTML = "";
+      q.choices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.dataset.songId = choice.id;
+        btn.disabled = true;
+
+        const showEn = choice.en && normalizeTitle(choice.en) !== normalizeTitle(choice.th);
+        btn.innerHTML = `
+          <span class="choice-letter">${letters[idx]}</span>
+          <span class="choice-text">
+            <span class="choice-th">${escapeHtml(choice.th)}</span>
+            ${showEn ? `<span class="choice-en">${escapeHtml(choice.en)}</span>` : ""}
+          </span>
+        `;
+        btn.addEventListener("click", () => handleSelectChoice(choice.id));
+        el.choicesList.appendChild(btn);
+      });
+
+      // พรีโหลดเสียงข้อปัจจุบันและข้อถัดไป
+      preloadSongAudio(q.song);
+      if (state.questions[state.currentIndex + 1]) {
+        preloadSongAudio(state.questions[state.currentIndex + 1].song);
+      }
+    }
+
+    function handleListenClick(btn) {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+
+      const dur = Number(btn.dataset.dur);
+      const startSec = getClipStart(q.song.id);
+
+      if (!state.isRevealed) {
+        if (!state.hasListened) {
+          state.hasListened = true;
+          el.lockBanner.classList.add("hidden");
+          el.choicesList.querySelectorAll(".choice-btn").forEach((cBtn) => {
+            cBtn.disabled = false;
+          });
+        }
+
+        if (dur > state.maxDurationUsed) {
+          state.maxDurationUsed = dur;
+        }
+
+        const currentPotential = getPointsForDuration(state.maxDurationUsed);
+        el.mediaSub.textContent = `ช่วงยาวสุดที่ฟัง: ${state.maxDurationUsed} วิ (หากตอบถูกได้ ${currentPotential} คะแนน)`;
+        btn.classList.add("used");
+      }
+
+      playClip(q.song, startSec, dur, (note) => {
+        el.audioStatusNote.textContent = note;
+      });
+
+      el.listenGrid.querySelectorAll(".listen-btn").forEach((b) => b.classList.remove("playing"));
+      btn.classList.add("playing");
+    }
+
+    function handleSelectChoice(chosenSongId) {
+      if (!state.hasListened || state.isRevealed) return;
+      stopCurrentAudio();
+
+      const q = state.questions[state.currentIndex];
+      const correctSong = q.song;
+      const isCorrect = chosenSongId === correctSong.id;
+      const earnedPoints = isCorrect ? getPointsForDuration(state.maxDurationUsed) : 0;
+
+      state.isRevealed = true;
+      state.selectedSongId = chosenSongId;
+      state.score += earnedPoints;
+
+      state.history.push({
+        song: correctSong,
+        isCorrect,
+        maxDurationUsed: state.maxDurationUsed,
+        earnedPoints
+      });
+
+      el.scoreCounter.textContent = `คะแนน: ${state.score}`;
+      el.progressFill.style.width = `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+
+      // หลังเฉลย: แสดงทั้งปกอัลบั้มและชื่อเพลงจริง
+      if (correctSong.artworkUrl) {
+        el.artworkWrap.innerHTML = `<img class="reveal-cover" src="${escapeHtml(correctSong.artworkUrl)}" alt="${escapeHtml(correctSong.th)}" />`;
+      }
+      const showEn = correctSong.en && normalizeTitle(correctSong.en) !== normalizeTitle(correctSong.th);
+      el.mediaKicker.textContent = isCorrect ? "เฉลย — ตอบถูก!" : "เฉลย — ตอบผิด";
+      el.mediaTitle.textContent = showEn ? `${correctSong.th} (${correctSong.en})` : correctSong.th;
+      el.mediaSub.textContent = `อัลบั้ม: ${correctSong.album} (${correctSong.year})`;
+
+      // ลิงก์ Apple Music หลังเฉลย -> หน้าเพลงนี้
+      el.appleMusicLink.href = correctSong.trackViewUrl || ARTIST_APPLE_MUSIC_URL;
+      el.appleMusicLink.textContent = "ฟังบน Apple Music (หน้าเพลงนี้) ↗";
+
+      // อัปเดตสีปุ่มตัวเลือก
+      el.choicesList.querySelectorAll(".choice-btn").forEach((btn) => {
+        btn.disabled = true;
+        const id = btn.dataset.songId;
+        if (id === correctSong.id) {
+          btn.classList.add("correct");
+        } else if (id === chosenSongId && !isCorrect) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      el.revealBanner.classList.remove("hidden", "ok", "no");
+      el.revealBanner.classList.add(isCorrect ? "ok" : "no");
+      el.revealMessage.textContent = isCorrect
+        ? `ยอดเยี่ยม! ฟังสูงสุด ${state.maxDurationUsed} วิ`
+        : "เสียดาย ข้อนี้ได้ 0 คะแนน";
+      el.revealPoints.textContent = `+${earnedPoints} คะแนน`;
+
+      el.nextQuestionBtn.textContent =
+        state.currentIndex + 1 < state.questions.length ? "ข้อถัดไป" : "ดูสรุปผลคะแนน";
+      el.nextWrap.classList.remove("hidden");
+    }
+
+    function handleNextQuestion() {
+      stopCurrentAudio();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        renderSummaryScreen();
+      }
+    }
+
+    function renderSummaryScreen() {
+      const totalQuestions = state.history.length;
+      const maxScore = totalQuestions * 10;
+      const correctCount = state.history.filter((h) => h.isCorrect).length;
+
+      el.finalScore.textContent = `${state.score} / ${maxScore}`;
+      el.finalSubtitle.textContent = `ตอบถูก ${correctCount} จาก ${totalQuestions} ข้อ`;
+
+      el.summaryList.innerHTML = "";
+      state.history.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "summary-item";
+        row.innerHTML = `
+          <div class="summary-item-left">
+            <div class="summary-item-title">${idx + 1}. ${escapeHtml(item.song.th)}</div>
+            <div class="summary-item-meta">${escapeHtml(item.song.album)} (${item.song.year}) • ฟังสูงสุด ${item.maxDurationUsed} วิ</div>
+          </div>
+          <span class="pill ${item.isCorrect ? "pill-green" : "pill-red"}">
+            ${item.isCorrect ? `+${item.earnedPoints}` : "0"}
+          </span>
+        `;
+        el.summaryList.appendChild(row);
+      });
+
+      showScreen("summary");
+    }
+
+    // =========================================================================
+    // 8. โหมดแก้ไข (?edit=1)
+    // =========================================================================
+    function refreshEditPlayButtons() {
+      el.editMatchedList.querySelectorAll(".edit-play-btn").forEach((btn) => {
+        const isThis = btn.dataset.songId === state.editPlayingSongId;
+        btn.classList.toggle("playing", isThis);
+        btn.textContent = isThis ? "หยุด" : "ทดลองฟัง";
+      });
+    }
+
+    function updateJsonPreview() {
+      const obj = buildExportClipStartsObject();
+      el.jsonPreviewBox.value = JSON.stringify(obj, null, 2);
+    }
+
+    function renderEditMode() {
+      stopCurrentAudio();
+      el.modeBadge.textContent = "โหมดแก้ไข";
+      el.editStatsText.textContent =
+        `เพลงทั้งหมดใน SONGS: ${SONGS.length} เพลง • จับคู่ได้: ${state.matchedSongs.length} เพลง • จับคู่ไม่ได้: ${state.unmatchedSongs.length} เพลง (ค่าที่ปรับจะบันทึกลงเครื่องทันที)`;
+
+      updateJsonPreview();
+      renderEditMatchedList();
+      renderEditUnmatchedList();
+      showScreen("edit");
+    }
+
+    function renderEditMatchedList() {
+      const q = (el.editSearchInput.value || "").trim().toLowerCase();
+      const filtered = state.matchedSongs.filter((song) => {
+        if (!q) return true;
+        const hay = `${song.th} ${song.en} ${song.album} ${song.matchedAlbumName} ${song.matchedTrackName} ${song.id}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      el.editMatchedList.innerHTML = "";
+      if (filtered.length === 0) {
+        el.editMatchedList.innerHTML = '<p class="status-sub">ไม่พบเพลงที่ค้นหา</p>';
+        return;
+      }
+
+      filtered.forEach((song) => {
+        const startSec = getClipStart(song.id);
+        const isSavedLocally = Object.prototype.hasOwnProperty.call(state.localClipStarts, song.id);
+        const card = document.createElement("div");
+        card.className = "edit-item";
+
+        const showEn = song.en && normalizeTitle(song.en) !== normalizeTitle(song.th);
+        card.innerHTML = `
+          <div class="edit-item-head">
+            <div>
+              <h3 class="edit-song-title">${escapeHtml(song.th)}${showEn ? ` (${escapeHtml(song.en)})` : ""}</h3>
+              <p class="edit-meta">
+                ID: <code>${escapeHtml(song.id)}</code> • ข้อมูลอ้างอิง: ${escapeHtml(song.album)} (${song.year})<br />
+                เสียงที่จับคู่ได้: <strong>${escapeHtml(song.matchedTrackName)}</strong><br />
+                อัลบั้มของเสียงที่จับคู่ได้: <strong>${escapeHtml(song.matchedAlbumName)}</strong> (${escapeHtml(song.matchReason)})
+              </p>
+            </div>
+            <span class="pill ${isSavedLocally ? "pill-green" : ""}" data-saved-badge="${escapeHtml(song.id)}" style="font-size: 11px; padding: 4px 8px;">
+              ${isSavedLocally ? "บันทึกแล้ว" : "ค่าเริ่มต้น"}
+            </span>
+          </div>
+          <div class="edit-controls">
+            <input type="range" class="edit-range" min="0" max="20" step="1" value="${startSec}" aria-label="วินาทีเริ่มของ ${escapeHtml(song.th)}" />
+            <input type="number" class="edit-num" min="0" max="20" step="1" value="${startSec}" aria-label="ตัวเลขวินาทีเริ่ม" />
+            <span style="font-size: 13px; color: var(--text-muted);">วิ</span>
+            <button type="button" class="edit-play-btn" data-song-id="${escapeHtml(song.id)}">ทดลองฟัง</button>
+          </div>
+        `;
+
+        const rangeEl = card.querySelector(".edit-range");
+        const numEl = card.querySelector(".edit-num");
+        const badgeEl = card.querySelector("[data-saved-badge]");
+        const playBtn = card.querySelector(".edit-play-btn");
+
+        const syncValue = (rawVal) => {
+          const savedVal = setLocalClipStart(song.id, rawVal);
+          rangeEl.value = String(savedVal);
+          numEl.value = String(savedVal);
+          badgeEl.textContent = "บันทึกแล้ว";
+          badgeEl.classList.add("pill-green");
+          updateJsonPreview();
+        };
+
+        rangeEl.addEventListener("input", () => syncValue(rangeEl.value));
+        numEl.addEventListener("input", () => {
+          if (numEl.value === "") return;
+          syncValue(numEl.value);
+        });
+        numEl.addEventListener("change", () => syncValue(numEl.value));
+
+        playBtn.addEventListener("click", () => {
+          if (state.editPlayingSongId === song.id && audioState.isPlaying) {
+            stopCurrentAudio();
+            el.editAudioNote.textContent = "";
+            return;
+          }
+          const sec = getClipStart(song.id);
+          state.editPlayingSongId = song.id;
+          refreshEditPlayButtons();
+          el.editStopBtn.classList.remove("hidden");
+
+          playClip(song, sec, state.editTestDuration, (note) => {
+            el.editAudioNote.textContent = note;
+          });
+        });
+
+        el.editMatchedList.appendChild(card);
+      });
+    }
+
+    function renderEditUnmatchedList() {
+      el.unmatchedHeading.textContent = `เพลงที่จับคู่ไม่ได้ (${state.unmatchedSongs.length} เพลง)`;
+      el.editUnmatchedList.innerHTML = "";
+
+      if (state.unmatchedSongs.length === 0) {
+        el.editUnmatchedList.innerHTML = '<p class="status-sub" style="color: #86efac;">จับคู่ได้ครบทุกเพลงใน SONGS</p>';
+        return;
+      }
+
+      state.unmatchedSongs.forEach((song) => {
+        const div = document.createElement("div");
+        div.className = "unmatched-item";
+        const showEn = song.en && normalizeTitle(song.en) !== normalizeTitle(song.th);
+        div.innerHTML = `
+          <strong>${escapeHtml(song.th)}${showEn ? ` (${escapeHtml(song.en)})` : ""}</strong>
+          <div style="color: var(--text-muted); margin-top: 2px;">
+            ID: <code>${escapeHtml(song.id)}</code> • ${escapeHtml(song.album)} (${song.year})<br />
+            สาเหตุ: ${escapeHtml(song.reason)}
+          </div>
+        `;
+        el.editUnmatchedList.appendChild(div);
+      });
+    }
+
+    async function copyClipStartsJson() {
+      const jsonText = JSON.stringify(buildExportClipStartsObject(), null, 2);
+      el.jsonPreviewBox.value = jsonText;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(jsonText);
+          el.copyFeedback.textContent = "คัดลอก JSON สำหรับ const CLIP_STARTS เรียบร้อยแล้ว!";
+          return;
+        }
+      } catch (err) {
+        // ใช้วิธีสำรองด้านล่าง
+      }
+
+      el.jsonPreviewBox.classList.remove("hidden");
+      el.jsonPreviewBox.focus();
+      el.jsonPreviewBox.select();
+      try {
+        document.execCommand("copy");
+        el.copyFeedback.textContent = "คัดลอก JSON เรียบร้อยแล้ว!";
+      } catch (err) {
+        el.copyFeedback.textContent = "กรุณาคัดลอกข้อความในกล่อง JSON ด้านล่างด้วยตนเอง";
+      }
+    }
+
+    // =========================================================================
+    // 9. การสลับหน้าจอและเริ่มต้นแอป
+    // =========================================================================
+    function showScreen(name) {
+      el.loadingScreen.classList.toggle("hidden", name !== "loading");
+      el.startScreen.classList.toggle("hidden", name !== "start");
+      el.gameScreen.classList.toggle("hidden", name !== "game");
+      el.summaryScreen.classList.toggle("hidden", name !== "summary");
+      el.editScreen.classList.toggle("hidden", name !== "edit");
+    }
+
+    function showError(reason) {
+      el.loadingBox.classList.add("hidden");
+      el.errorBox.classList.remove("hidden");
+      el.errorReason.textContent = reason;
+      showScreen("loading");
+    }
+
+    function openEditModeViaUrl() {
+      stopCurrentAudio();
+      state.isEditMode = true;
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("edit", "1");
+        window.history.replaceState({}, "", url.toString());
+      } catch (err) {
+        // กรณีเปิดผ่าน file:// ที่บางเบราว์เซอร์จำกัด replaceState
+      }
+      renderEditMode();
+    }
+
+    function exitEditModeToStart() {
+      stopCurrentAudio();
+      state.isEditMode = false;
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("edit");
+        window.history.replaceState({}, "", url.toString());
+      } catch (err) {
+        // ข้าม
+      }
+      const roundSize = Math.min(MAX_QUESTIONS_PER_ROUND, state.matchedSongs.length);
+      el.modeBadge.textContent = `${roundSize} ข้อ`;
+      showScreen("start");
+    }
+
+    function bindEvents() {
+      el.retryBtn.addEventListener("click", () => {
+        initApp();
+      });
+
+      el.startGameBtn.addEventListener("click", startNewRound);
+      el.playAgainBtn.addEventListener("click", startNewRound);
+      el.nextQuestionBtn.addEventListener("click", handleNextQuestion);
+
+      el.openEditFromStartBtn.addEventListener("click", openEditModeViaUrl);
+      el.openEditFromSummaryBtn.addEventListener("click", openEditModeViaUrl);
+      el.backToGameBtn.addEventListener("click", exitEditModeToStart);
+
+      el.listenGrid.querySelectorAll(".listen-btn").forEach((btn) => {
+        btn.addEventListener("click", () => handleListenClick(btn));
+      });
+
+      el.stopAudioBtn.addEventListener("click", () => {
+        stopCurrentAudio();
+        el.audioStatusNote.textContent = "";
+      });
+
+      el.editStopBtn.addEventListener("click", () => {
+        stopCurrentAudio();
+        el.editAudioNote.textContent = "";
+      });
+
+      el.copyJsonBtn.addEventListener("click", copyClipStartsJson);
+
+      el.toggleJsonBoxBtn.addEventListener("click", () => {
+        updateJsonPreview();
+        el.jsonPreviewBox.classList.toggle("hidden");
+      });
+
+      el.resetLocalBtn.addEventListener("click", () => {
+        if (!window.confirm("ต้องการล้างค่าวินาทีเริ่มที่บันทึกไว้ในเครื่องทั้งหมดกลับไปใช้ค่า CLIP_STARTS หรือไม่?")) {
+          return;
+        }
+        state.localClipStarts = {};
+        try {
+          window.localStorage.removeItem(LOCAL_STORAGE_KEY);
+        } catch (err) {
+          // ข้าม
+        }
+        el.copyFeedback.textContent = "ล้างค่าที่บันทึกในเครื่องแล้ว";
+        updateJsonPreview();
+        renderEditMatchedList();
+      });
+
+      el.editSearchInput.addEventListener("input", renderEditMatchedList);
+
+      document.querySelectorAll("[data-edit-dur]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.editTestDuration = Number(chip.dataset.editDur);
+          document.querySelectorAll("[data-edit-dur]").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+        });
+      });
+    }
+
+    async function initApp() {
+      configureIosAudioSession();
+      state.localClipStarts = loadLocalClipStarts();
+
+      el.loadingBox.classList.remove("hidden");
+      el.errorBox.classList.add("hidden");
+      showScreen("loading");
+
+      try {
+        const { rawTracks } = await loadCatalogFromItunes();
+        const result = matchSongsWithItunes(rawTracks);
+
+        state.matchedSongs = result.matched;
+        state.unmatchedSongs = result.unmatched;
+
+        // แสดงผลสรุปจำนวนเพลงใน Console
+        console.log(
+          `[Tattoo Colour Quiz] จำนวนเพลงใน SONGS: ${SONGS.length} | จับคู่ได้: ${state.matchedSongs.length} | จับคู่ไม่ได้: ${state.unmatchedSongs.length}`
+        );
+
+        if (state.isEditMode) {
+          renderEditMode();
+          return;
+        }
+
+        if (state.matchedSongs.length < MIN_MATCHED_SONGS) {
+          showError(
+            `จับคู่เพลงที่มีเสียงตัวอย่างได้เพียง ${state.matchedSongs.length} เพลง (ต้องการอย่างน้อย ${MIN_MATCHED_SONGS} เพลงเพื่อสร้างข้อสอบ 4 ตัวเลือก) กรุณาลองใหม่อีกครั้ง`
+          );
+          return;
+        }
+
+        const roundSize = Math.min(MAX_QUESTIONS_PER_ROUND, state.matchedSongs.length);
+        el.statMatched.textContent = String(state.matchedSongs.length);
+        el.statRoundSize.textContent = String(roundSize);
+        el.modeBadge.textContent = `${roundSize} ข้อ`;
+        showScreen("start");
+      } catch (err) {
+        console.log(
+          `[Tattoo Colour Quiz] จำนวนเพลงใน SONGS: ${SONGS.length} | จับคู่ได้: 0 | จับคู่ไม่ได้: ${SONGS.length}`
+        );
+        showError(err && err.message ? err.message : "เกิดข้อผิดพลาดในการโหลดรายการเพลงจาก iTunes");
+      }
+    }
+
+    bindEvents();
+    initApp();
+  </script>
+</body>
+</html>
